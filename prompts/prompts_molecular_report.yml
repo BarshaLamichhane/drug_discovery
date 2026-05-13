@@ -1,0 +1,62 @@
+prompt1 : |
+    Molecule SMILES: {smiles}
+    Metrics: TP={TP}, TN={TN}, FP={FP}, FN={FN}
+    Precision: {precision:.2f}
+    Recall: {recall:.2f}
+
+    For each molecule, generate a concise scientific report paragraph summarizing:
+    - Overall toxicity prediction
+    - Which pathways are toxic/non-toxic
+    - Clear interpretation suitable for a scientific audience, avoiding vague language. Focus on specific toxicological insights based on the provided metrics.
+prompt2 : |
+    prompt_batch_report: |
+    You are a scientific AI assistant helping generate toxicity analysis reports.
+
+    Below are toxicity prediction metrics for several molecules.
+
+    {molecule_data}
+
+    For each molecule:
+    - Write a concise scientific interpretation (3–5 sentences).
+    - Explain the toxicity prediction using TP, TN, FP, FN, precision and recall.
+    - Mention if any biological pathway shows higher toxicity probability.
+    - Use clear scientific language suitable for an internship report.
+
+    Return the output structured as:
+
+    Molecule 1 Report:
+    <text>
+
+    Molecule 2 Report:
+    <text>
+
+    Continue for all molecules.
+
+prompt3: |
+
+    You are a scientific AI assistant generating toxicity interpretation reports.
+
+    Below are toxicity prediction metrics for several molecules.
+
+    {molecule_data}
+
+    For each molecule generate a scientific interpretation including:
+    - Overall toxicity prediction
+    - Interpretation of TP, TN, FP, FN
+    - Interpretation of precision and recall
+        - Mention if any biological pathway shows higher toxicity probability.
+
+    Return ONLY valid JSON in the following format:
+
+    {{
+        "reports": [
+        {{
+            "molecule_index": 1,
+            "report": "text interpretation"
+        }},
+        {{
+            "molecule_index": 2,
+            "report": "text interpretation"
+        }}
+        ]
+    }}
