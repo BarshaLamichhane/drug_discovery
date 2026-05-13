@@ -6,7 +6,7 @@ pip install pandas numpy matplotlib scikit-learn
 
 pip install rdkit-pypi → doesn’t work on macOS with Python ≥3.12
 
-Use Conda with Python 3.10–3.11
+Use Conda with  Python 3.10–3.11
 
 Install RDKit via conda install -c conda-forge rdkit by going to terminal of mac system.
 
